@@ -153,9 +153,15 @@ services:
     restart: unless-stopped
 
   frontend:
+<<<<<<< HEAD
     build:
       context: ../frontend
       dockerfile: Dockerfile
+=======
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm install --registry=https://registry.npmmirror.com && npm run dev -- --host"
+>>>>>>> 3cac51753f105176322b0d0e066e6f18f7bf215a
     ports:
       - "5173:80"
     depends_on:
