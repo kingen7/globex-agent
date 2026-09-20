@@ -1,7 +1,8 @@
 FROM node:22-alpine AS build
 WORKDIR /workspace
 COPY package.json package-lock.json ./
-RUN npm ci
+# Use public mirror so Docker builds work outside Alibaba intranet
+RUN npm ci --registry=https://registry.npmmirror.com
 COPY . .
 RUN npm run build
 
